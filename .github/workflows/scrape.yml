@@ -17,8 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -51,3 +51,7 @@ jobs:
           git add status.json
           git commit -m "Update trail status"
           git push origin data
+
+      # Last on purpose: a failing run emails a maintainer, after data is out.
+      - name: Alert on repeated source failures
+        run: node scrapers/check-failures.js

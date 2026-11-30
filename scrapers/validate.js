@@ -33,6 +33,10 @@ export function validateStatusFile(data) {
   for (const [key, source] of Object.entries(data?.sources ?? {})) {
     if (typeof source.ok !== 'boolean') problems.push(`source ${key}: ok must be a boolean`);
     if (typeof source.checkedAt !== 'string') problems.push(`source ${key}: missing checkedAt`);
+    // Optional, because files published before the counter existed do not have it.
+    if (source.failures !== undefined && !(Number.isInteger(source.failures) && source.failures >= 0)) {
+      problems.push(`source ${key}: failures must be a whole number`);
+    }
   }
   for (const trail of data?.trails ?? []) {
     if (!data?.sources?.[trail.system]) problems.push(`trail ${trail.id}: system "${trail.system}" has no entry in sources`);
