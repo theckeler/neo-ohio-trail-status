@@ -23,7 +23,7 @@ page before you ride.
 
 | Source | Status |
 | --- | --- |
-| Cleveland Metroparks | Parser written against a stand-in fixture. Needs a real page snapshot. |
+| Cleveland Metroparks | Parser tested against a real page snapshot. |
 | CAMBA / Trailforks | Not started |
 | Summit Metro Parks | Not started |
 | Cuyahoga Valley NP (East Rim) | Not started |

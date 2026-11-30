@@ -26,12 +26,12 @@ One place to see mountain bike trail conditions across Northeast Ohio. There are
 - `.github/workflows/` `test.yml` on PRs, `scrape.yml` on the 2-hour schedule.
 
 ## Known gaps, in priority order
-1. `fixtures/cleveland-metroparks/sample.html` is a **hand-made stand-in**, not a real snapshot. The sandbox could not reach the site. Save the real table HTML over it and rerun `npm test`.
+1. Source times have no zone and are read as Eastern. `scrape()` has run against the live page from a laptop only.
 2. `scrape.yml` has **never run on GitHub**. The `data` branch publish step is the riskiest part. Run it manually once.
 3. Unknown whether Cleveland Metroparks blocks GitHub runner IPs.
 4. No alert yet when a source fails twice in a row.
 5. Stale thresholds undecided (suggest about 6 hours for the check, separate limit for the source's own update date).
-6. The repo had no base branch at first. Work is on `claude/great-knuth-my8e8d`. Todd must make `main` before a PR can be opened.
+6. `main` is the base branch for PRs. It still needs to be set as the default branch on GitHub, because scheduled runs only use the default branch.
 7. Next scrapers: CAMBA / Trailforks, Summit Metro Parks, Cuyahoga Valley NP East Rim. Trailforks API needs approval and is unlikely for a personal project.
 
 ## Ground rules
