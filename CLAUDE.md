@@ -15,7 +15,7 @@ One place to see mountain bike trail conditions across Northeast Ohio. There are
 - `access` is only `open`, `closed` or `unknown`. Unrecognized wording becomes `unknown`. Never guess.
 - A failing source keeps its last good trails and is flagged `ok: false`. One broken page never wipes data.
 - `access` is `open` only when the whole status is "Open". Text starting with "Closed" is `closed`.
-- The second failure in a row fails the Scrape run, once per outage, after data is published (`scrapers/alerts.js`).
+- From the second failure in a row, every Scrape run fails until the source recovers. Data is still published first (`scrapers/alerts.js`).
 - Colors (Tailwind v4 tokens in `web/styles.css`): green = **Go ride**, red = **Closed**, amber = **Check first** (unknown) and **Go ride, but wet** (open with caution). Never color alone: each has a label and an icon (check, X, ?, drop). Stale data keeps its colors but gets a dashed border and a note like "Not updating. Last checked 3 days ago."
 - Phase 2 trust rules still to decide: whether one rider "closed" report changes the display, and rider reports fading after 48 hours (proposed).
 - Phase 2 stack proposed: Supabase (Postgres, magic-link login, row-level security), one report per user per trail per 30 minutes.

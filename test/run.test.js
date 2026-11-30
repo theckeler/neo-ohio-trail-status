@@ -23,7 +23,7 @@ test('a failed source keeps its trails and counts each failure', async (t) => {
   assert.deepEqual(validateStatusFile(twice), []);
 });
 
-test('alerts on the second failure only, and again after a recovery', async (t) => {
+test('alerts from the second failure until the source recovers', async (t) => {
   t.mock.method(console, 'error', () => {});
   let data = {};
   const alerted = [];
@@ -31,7 +31,7 @@ test('alerts on the second failure only, and again after a recovery', async (t) 
     data = await runSources(scrapers, data, at(0));
     alerted.push(findAlerts(data).length);
   }
-  assert.deepEqual(alerted, [0, 1, 0, 0, 0, 1]);
+  assert.deepEqual(alerted, [0, 1, 1, 0, 0, 1]);
 });
 
 test('previous data without a counter starts from zero', async (t) => {
