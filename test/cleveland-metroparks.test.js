@@ -3,28 +3,41 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { parse, scrape } from '../scrapers/cleveland-metroparks.js';
 
-const html = await readFile(new URL('../fixtures/cleveland-metroparks/sample.html', import.meta.url), 'utf8');
+const fixture = (name) => readFile(new URL(`../fixtures/cleveland-metroparks/${name}`, import.meta.url), 'utf8');
+const real = await fixture('sample.html');
+const synthetic = await fixture('synthetic.html');
+const byName = (html) => Object.fromEntries(parse(html).map((trail) => [trail.name, trail]));
 
-test('parses every row of the table', () => {
-  assert.equal(parse(html).length, 4);
+test('parses every row of the real table', () => {
+  assert.deepEqual(
+    parse(real).map((trail) => [trail.name, trail.access]),
+    [
+      ['Bedford - Single Track', 'open'],
+      ['Ohio & Erie Canal - Flow Trail', 'closed'],
+      ['Ohio & Erie Canal - Primitive Loop & Canal Trail', 'open'],
+      ['Ohio & Erie Canal - Pump Track', 'open'],
+      ['Royalview - Red Loop', 'closed'],
+      ['Royalview - Yellow Loop', 'closed'],
+      ['West Creek - Mountain Bike Trails', 'closed'],
+    ],
+  );
 });
 
-test('maps status words to the fixed vocabulary', () => {
-  const byName = Object.fromEntries(parse(html).map((trail) => [trail.name, trail]));
-  assert.equal(byName['Bedford - Single Track'].access, 'open');
-  assert.equal(byName['Parallel Universe II'].access, 'closed');
-  assert.equal(byName['Royalview - Red Loop'].access, 'unknown');
+test('keeps notes, ids and the source update time', () => {
+  const trails = byName(real);
+  const bedford = trails['Bedford - Single Track'];
+  assert.equal(bedford.id, 'cleveland-metroparks/bedford-single-track');
+  assert.match(bedford.notes, /^I hiked the Wight Oaks loop .* tomorrow\. Stay safe$/);
+  assert.equal(bedford.sourceUpdatedAt, '2026-11-29T15:22:00.000Z');
+  assert.equal(trails['West Creek - Mountain Bike Trails'].notes, '');
 });
 
-test('keeps notes and ids', () => {
-  const [first] = parse(html);
-  assert.equal(first.notes, 'Wonderful conditions');
-  assert.equal(first.id, 'cleveland-metroparks/bedford-single-track');
+test('unrecognized status wording becomes unknown', () => {
+  assert.equal(byName(synthetic)['Royalview - Red Loop'].access, 'unknown');
 });
 
 test('unreadable dates become null, never a guess', () => {
-  const west = parse(html).find((trail) => trail.name === 'West Creek');
-  assert.equal(west.sourceUpdatedAt, null);
+  assert.equal(byName(synthetic)['West Creek'].sourceUpdatedAt, null);
 });
 
 test('throws when the layout changes so the runner keeps old data', () => {

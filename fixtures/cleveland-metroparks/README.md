@@ -1,4 +1,6 @@
-`sample.html` is a hand-made stand-in that follows the column layout of the live
-status table (Trail, Status, Notes, Updated). It is NOT a saved copy of the live
-page yet. Replace it with a real snapshot (view source, save the table) and keep
-the old one as `synthetic.html` if the tests still need it.
+`sample.html` is the status table saved unedited from the live page on
+2026-11-30. Only the table is kept, so no unrelated page scripts or keys end up
+in the repo.
+
+`synthetic.html` is hand-made. It covers cases the snapshot does not have:
+unrecognized status wording and an unreadable date.
