@@ -18,6 +18,15 @@
 }
 
 @layer components {
+  .header-button {
+    @apply inline-flex size-12 cursor-pointer items-center justify-center rounded-lg hover:bg-green-800 focus-visible:outline-2 focus-visible:outline-white disabled:cursor-wait;
+  }
+  .menu-link {
+    @apply flex min-h-12 items-center px-4 text-base font-semibold hover:bg-green-800 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white aria-[current=page]:underline aria-[current=page]:underline-offset-4;
+  }
+  .text-link {
+    @apply inline-flex min-h-12 items-center font-semibold text-green-800 underline underline-offset-4;
+  }
   .status-badge {
     @apply inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 text-base font-semibold;
   }
