@@ -1,0 +1,17 @@
+{
+  "name": "neo-ohio-trail-status",
+  "version": "0.1.0",
+  "description": "Aggregated mountain bike trail status for Northeast Ohio",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "scrape": "node scrapers/index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0"
+  }
+}

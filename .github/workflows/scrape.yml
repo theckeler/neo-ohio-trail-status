@@ -1,0 +1,53 @@
+name: Scrape trail status
+
+on:
+  schedule:
+    - cron: '17 */2 * * *' # every 2 hours, off the hour. GitHub may start it late.
+  workflow_dispatch:
+
+concurrency:
+  group: scrape
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+      # Start from the last published data so a failed source keeps its old trails.
+      - name: Fetch last published data
+        run: |
+          git fetch origin data || true
+          mkdir -p data
+          git show origin/data:status.json > data/status.json 2>/dev/null || true
+
+      - run: npm run scrape
+
+      # Data goes to its own branch so main stays free of a commit every 2 hours.
+      - name: Publish to data branch
+        run: |
+          git config user.name "trail-status-bot"
+          git config user.email "trail-status-bot@users.noreply.github.com"
+          cp data/status.json "$RUNNER_TEMP/status.json"
+          if git ls-remote --exit-code --heads origin data >/dev/null; then
+            git worktree add "$RUNNER_TEMP/data-branch" origin/data
+            cd "$RUNNER_TEMP/data-branch" && git checkout -B data
+          else
+            git worktree add --detach "$RUNNER_TEMP/data-branch"
+            cd "$RUNNER_TEMP/data-branch" && git checkout --orphan data && git rm -rf . >/dev/null
+          fi
+          cp "$RUNNER_TEMP/status.json" status.json
+          git add status.json
+          git commit -m "Update trail status"
+          git push origin data
