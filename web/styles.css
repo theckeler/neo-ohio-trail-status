@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
-/* One place for status colors. Each status has a strong color (icons, borders)
-   and a soft pair (badge background and text) chosen for 4.5:1 text contrast. */
+/* One place for status colors. Each status has a strong color (borders),
+   a soft background and a text color chosen for 4.5:1 text contrast.
+   Amber means "check before you go": either unknown, or open with a caution. */
 @theme {
   --color-status-open: #15803d;
   --color-status-open-soft: #f0fdf4;
@@ -11,14 +12,14 @@
   --color-status-closed-soft: #fef2f2;
   --color-status-closed-text: #991b1b;
 
-  --color-status-unknown: #4b5563;
-  --color-status-unknown-soft: #f3f4f6;
-  --color-status-unknown-text: #374151;
+  --color-status-caution: #b45309;
+  --color-status-caution-soft: #fffbeb;
+  --color-status-caution-text: #78350f;
 }
 
 @layer components {
   .status-badge {
-    @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-base font-semibold;
+    @apply inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 text-base font-semibold;
   }
   .status-badge[data-access="open"] {
     @apply border-status-open bg-status-open-soft text-status-open-text;
@@ -26,7 +27,14 @@
   .status-badge[data-access="closed"] {
     @apply border-status-closed bg-status-closed-soft text-status-closed-text;
   }
-  .status-badge[data-access="unknown"] {
-    @apply border-status-unknown bg-status-unknown-soft text-status-unknown-text;
+  /* "unknown", and "open" with data-caution (phase 2: wet, sloppy, ...) */
+  .status-badge[data-access="unknown"],
+  .status-badge[data-access="open"][data-caution] {
+    @apply border-status-caution bg-status-caution-soft text-status-caution-text;
+  }
+  /* The source has not updated recently. Dashed border, and the listing
+     says how old the data is. Text color is left alone to keep contrast. */
+  .status-badge[data-stale] {
+    @apply border-dashed;
   }
 }
