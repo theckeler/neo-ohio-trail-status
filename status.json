@@ -1,12 +1,13 @@
 {
-  "generatedAt": "2026-11-30T12:04:21.969Z",
+  "generatedAt": "2026-11-30T12:10:28.927Z",
   "sources": {
     "cleveland-metroparks": {
       "label": "Cleveland Metroparks",
       "url": "https://www.clevelandmetroparks.com/parks/visit/activities/mountain-biking/trail-status",
       "ok": true,
-      "checkedAt": "2026-11-30T12:04:21.969Z",
-      "lastSuccessAt": "2026-11-30T12:04:21.969Z",
+      "checkedAt": "2026-11-30T12:10:28.927Z",
+      "lastSuccessAt": "2026-11-30T12:10:28.927Z",
+      "failures": 0,
       "error": null
     }
   },
