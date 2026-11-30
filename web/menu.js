@@ -16,7 +16,7 @@ document.addEventListener('keydown', (event) => {
   button.focus();
 });
 document.addEventListener('click', (event) => {
-  if (!event.target.closest('header')) setOpen(false);
+  if (!event.target.closest('#menu, #menu-button')) setOpen(false);
 });
 
 navigator.serviceWorker?.register('sw.js').catch(() => {}); // the site still works without it

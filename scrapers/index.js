@@ -3,10 +3,11 @@
 // so one broken page never wipes the data.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import * as clevelandMetroparks from './cleveland-metroparks.js';
+import * as summitMetroParks from './summit-metro-parks.js';
 import { runSources } from './run.js';
 import { validateStatusFile } from './validate.js';
 
-const SOURCES = [clevelandMetroparks];
+const SOURCES = [clevelandMetroparks, summitMetroParks];
 const OUTPUT = new URL('../data/status.json', import.meta.url);
 
 async function readPrevious() {

@@ -24,18 +24,22 @@ One place to see mountain bike trail conditions across Northeast Ohio. There are
 - Phase 2 trust rules still to decide: whether one rider "closed" report changes the display, and rider reports fading after 48 hours (proposed).
 - Phase 2 stack proposed: Supabase (Postgres, magic-link login, row-level security), one report per user per trail per 30 minutes.
 
+## Sources
+- Cleveland Metroparks: HTML status table.
+- Summit Metro Parks (Hampton Hills): Bluesky public API, @smpmountainbike.bsky.social, linked from the park's website. The latest post is the status. Only a plain statement at the start of a post counts; partial, timed or unclear posts are `unknown`. Deleted posts leave the page on the next run but remain in `data` branch history.
+
 ## Layout
 - `scrapers/` one module per source (`source`, `parse(html)`, `scrape()`), `normalize.js` shared rules, `validate.js` data shape checks, `run.js` runner logic and failure counts, `alerts.js` and `check-failures.js` repeated-failure alert, `index.js` entry point.
 - `fixtures/<system>/` saved HTML for offline tests. Tests never use the network.
 - `test/` Node's built-in test runner (`npm test`).
-- `web/` the installable status page: `index.html`, `about.html`, `app.js`, `menu.js`, `status.js` (stale rules, tested), `install.js` and `install-mode.js` (header install button; iOS only gets written steps), `sw.js`, manifest and icons. It reads `status.json` from the `data` branch. Tailwind v4 styles in `styles.css`, badge preview in `preview.html` (`npm run css`, output in gitignored `web/dist/`).
+- `web/` the installable status page: `index.html`, `about.html`, `app.js`, `menu.js`, `status.js` (stale rules, tested), `install.js` and `install-mode.js` (header install button; iOS only gets written steps), `sw.js`, manifest and icons. It reads `status.json` from the `data` branch. Mostly used on phones, so keep it compact (tap targets stay 48px). A sticky area nav lists each source in the data. Tailwind v4 styles in `styles.css`, badge preview in `preview.html` (`npm run css`, output in gitignored `web/dist/`).
 - Menu has only Trail status and About. Register and Log in are separate menu links added in phase 2.
 - `.github/workflows/` `test.yml` on PRs, `scrape.yml` on the 2-hour schedule, `pages.yml` publishes `web/` to GitHub Pages when it changes on `main`.
 
 ## Known gaps, in priority order
-1. `pages.yml` has not run yet. Pages must be set to deploy from GitHub Actions in the repo settings.
+1. No scheduled (not manual) Scrape run has been confirmed yet.
 2. Install and offline use are not tested on a real iPhone or Android phone.
-3. Next scraper: CAMBA (check terms and robots rules first), then Summit Metro Parks and Cuyahoga Valley NP East Rim. Trailforks API needs approval and is unlikely for a personal project.
+3. Next scraper: Cuyahoga Valley NP East Rim. CAMBA has no usable source yet: camba.us only links out, Trailforks allows data only through its approved API. Todd is looking into it (possibly X). Trailforks API needs approval and is unlikely for a personal project.
 4. Cleveland Metroparks terms of use not checked (`robots.txt` disallows only `/admin`).
 5. Source times have no zone and are read as Eastern.
 
