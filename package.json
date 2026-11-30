@@ -9,9 +9,14 @@
   },
   "scripts": {
     "scrape": "node scrapers/index.js",
-    "test": "node --test"
+    "test": "node --test",
+    "css": "tailwindcss -i web/styles.css -o web/dist/styles.css --minify"
   },
   "dependencies": {
     "cheerio": "^1.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
   }
 }

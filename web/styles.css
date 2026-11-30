@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+/* One place for status colors. Each status has a strong color (icons, borders)
+   and a soft pair (badge background and text) chosen for 4.5:1 text contrast. */
+@theme {
+  --color-status-open: #15803d;
+  --color-status-open-soft: #f0fdf4;
+  --color-status-open-text: #166534;
+
+  --color-status-closed: #b91c1c;
+  --color-status-closed-soft: #fef2f2;
+  --color-status-closed-text: #991b1b;
+
+  --color-status-unknown: #4b5563;
+  --color-status-unknown-soft: #f3f4f6;
+  --color-status-unknown-text: #374151;
+}
+
+@layer components {
+  .status-badge {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-base font-semibold;
+  }
+  .status-badge[data-access="open"] {
+    @apply border-status-open bg-status-open-soft text-status-open-text;
+  }
+  .status-badge[data-access="closed"] {
+    @apply border-status-closed bg-status-closed-soft text-status-closed-text;
+  }
+  .status-badge[data-access="unknown"] {
+    @apply border-status-unknown bg-status-unknown-soft text-status-unknown-text;
+  }
+}

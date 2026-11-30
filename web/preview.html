@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Status badges</title>
+  <link rel="stylesheet" href="dist/styles.css">
+</head>
+<body class="bg-white p-4 text-gray-900">
+  <h1 class="mb-4 text-xl font-bold">Trail status badges</h1>
+  <ul class="flex flex-col gap-3">
+    <li class="flex items-center justify-between gap-4">
+      <span>Bedford - Single Track</span>
+      <span class="status-badge" data-access="open">
+        <svg aria-hidden="true" viewBox="0 0 20 20" class="size-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-8"/></svg>
+        Ride
+      </span>
+    </li>
+    <li class="flex items-center justify-between gap-4">
+      <span>Parallel Universe II</span>
+      <span class="status-badge" data-access="closed">
+        <svg aria-hidden="true" viewBox="0 0 20 20" class="size-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 10 10M15 5 5 15"/></svg>
+        Closed
+      </span>
+    </li>
+    <li class="flex items-center justify-between gap-4">
+      <span>Royalview - Red Loop</span>
+      <span class="status-badge" data-access="unknown">
+        <svg aria-hidden="true" viewBox="0 0 20 20" class="size-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 7.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M10 15h.01"/></svg>
+        Unknown
+      </span>
+    </li>
+  </ul>
+</body>
+</html>
