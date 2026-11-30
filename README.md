@@ -36,6 +36,8 @@ page before you ride.
 npm install
 npm test
 npm run scrape   # writes data/status.json
+npm run css      # builds the page styles
+python3 -m http.server --directory web   # then open http://localhost:8000
 ```
 
 Node 20 or newer. Scrapers have no network in tests. They parse saved HTML in `fixtures/`.

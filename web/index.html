@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NEO Trail Status</title>
+  <meta name="description" content="Mountain bike trail conditions across Northeast Ohio.">
+  <meta name="theme-color" content="#14532d">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="dist/styles.css">
+</head>
+<body class="min-h-dvh bg-gray-50 text-gray-900">
+  <header class="sticky top-0 z-10 bg-green-900 pt-[env(safe-area-inset-top)] text-white">
+    <div class="mx-auto flex max-w-2xl items-center justify-between gap-2 py-2 pr-2 pl-4">
+      <a href="./" class="flex min-h-12 items-center text-base leading-tight font-bold sm:text-lg">NEO Trail Status</a>
+      <div class="flex shrink-0">
+        <button type="button" id="install" class="header-button" aria-label="Install app" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>
+        </button>
+        <button type="button" id="refresh" class="header-button" aria-label="Refresh trail status">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>
+        </button>
+        <button type="button" id="menu-button" class="header-button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="menu" aria-label="Main" class="border-t border-green-700" hidden>
+      <ul class="mx-auto max-w-2xl py-2">
+        <li><a class="menu-link" href="./" aria-current="page">Trail status</a></li>
+        <li><a class="menu-link" href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+  <dialog id="install-steps" aria-labelledby="install-title" class="m-auto w-[calc(100%-2rem)] max-w-sm rounded-lg p-5 text-base text-gray-900 backdrop:bg-black/60">
+    <h2 id="install-title" class="text-xl font-bold">Add to your Home Screen</h2>
+    <ol class="my-4 list-decimal space-y-2 pl-5">
+      <li>Tap your browser's <strong>Share</strong> button.</li>
+      <li>Choose <strong>Add to Home Screen</strong>. You may need to scroll down.</li>
+      <li>Tap <strong>Add</strong>.</li>
+    </ol>
+    <p class="mb-4">Don't see it? Open this page in Safari.</p>
+    <form method="dialog">
+      <button class="min-h-12 w-full cursor-pointer rounded-lg bg-green-900 font-semibold text-white">Close</button>
+    </form>
+  </dialog>
+  <main class="mx-auto max-w-2xl p-4">
+    <h1 class="sr-only">Trail status</h1>
+    <p id="message" role="status" class="mb-4 text-base text-gray-700">Loading trail status…</p>
+    <div id="trails" class="flex flex-col gap-8"></div>
+    <noscript><p>This page needs JavaScript to show trail status.</p></noscript>
+    <p class="mt-8 text-sm text-gray-700">Check the park's own page before you ride.</p>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
