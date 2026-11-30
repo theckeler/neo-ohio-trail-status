@@ -14,25 +14,25 @@ One place to see mountain bike trail conditions across Northeast Ohio. There are
 - Scraped data publishes to a **`data` branch** so `main` stays clean.
 - `access` is only `open`, `closed` or `unknown`. Unrecognized wording becomes `unknown`. Never guess.
 - A failing source keeps its last good trails and is flagged `ok: false`. One broken page never wipes data.
+- `access` is `open` only when the whole status is "Open". Text starting with "Closed" is `closed`.
+- The second failure in a row fails the Scrape run, once per outage, after data is published (`scrapers/alerts.js`).
 - Colors (Tailwind v4 tokens in `web/styles.css`): green = **Go ride**, red = **Closed**, amber = **Check first** (unknown) and **Go ride, but wet** (open with caution). Never color alone: each has a label and an icon (check, X, ?, drop). Stale data keeps its colors but gets a dashed border and a note like "Not updating. Last checked 3 days ago."
 - Phase 2 trust rules still to decide: whether one rider "closed" report changes the display, and rider reports fading after 48 hours (proposed).
 - Phase 2 stack proposed: Supabase (Postgres, magic-link login, row-level security), one report per user per trail per 30 minutes.
 
 ## Layout
-- `scrapers/` one module per source (`source`, `parse(html)`, `scrape()`), `normalize.js` shared rules, `validate.js` data shape checks, `index.js` runner.
+- `scrapers/` one module per source (`source`, `parse(html)`, `scrape()`), `normalize.js` shared rules, `validate.js` data shape checks, `run.js` runner logic and failure counts, `alerts.js` and `check-failures.js` repeated-failure alert, `index.js` entry point.
 - `fixtures/<system>/` saved HTML for offline tests. Tests never use the network.
 - `test/` Node's built-in test runner (`npm test`).
 - `web/` Tailwind v4 styles and `preview.html` badge preview (`npm run css`, output in gitignored `web/dist/`).
 - `.github/workflows/` `test.yml` on PRs, `scrape.yml` on the 2-hour schedule.
 
 ## Known gaps, in priority order
-1. Source times have no zone and are read as Eastern. `scrape()` has run against the live page from a laptop only.
-2. `scrape.yml` has **never run on GitHub**. The `data` branch publish step is the riskiest part. Run it manually once.
-3. Unknown whether Cleveland Metroparks blocks GitHub runner IPs.
-4. No alert yet when a source fails twice in a row.
-5. Stale thresholds undecided (suggest about 6 hours for the check, separate limit for the source's own update date).
-6. `main` is the base branch for PRs. It still needs to be set as the default branch on GitHub, because scheduled runs only use the default branch.
-7. Next scrapers: CAMBA / Trailforks, Summit Metro Parks, Cuyahoga Valley NP East Rim. Trailforks API needs approval and is unlikely for a personal project.
+1. Stale thresholds undecided (suggest about 6 hours for the check, separate limit for the source's own update date).
+2. The preview page is not wired to `status.json`.
+3. Next scrapers: CAMBA / Trailforks, Summit Metro Parks, Cuyahoga Valley NP East Rim. Trailforks API needs approval and is unlikely for a personal project.
+4. Cleveland Metroparks terms of use not checked (`robots.txt` disallows only `/admin`).
+5. Source times have no zone and are read as Eastern.
 
 ## Ground rules
 - Only republish what the source's public page already shows. Always link back and show the source's own update time.

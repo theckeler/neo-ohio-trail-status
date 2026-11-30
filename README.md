@@ -14,6 +14,8 @@ checking a different website for every park.
 3. A GitHub Action runs every 2 hours and publishes `status.json` to the `data` branch.
 4. If a source breaks, its last good data is kept and the source is flagged
    (`ok: false`) so the app can say "not updating".
+5. When a source fails twice in a row, the scheduled run is marked failed, after
+   the data is published, so a maintainer hears about it.
 
 Status always links back to the source and shows the source's own update time.
 We only republish what these public pages already show. Check the park's own
