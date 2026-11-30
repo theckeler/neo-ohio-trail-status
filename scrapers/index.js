@@ -3,6 +3,7 @@
 // so one broken page never wipes the data.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import * as clevelandMetroparks from './cleveland-metroparks.js';
+import { validateStatusFile } from './validate.js';
 
 const SOURCES = [clevelandMetroparks];
 const OUTPUT = new URL('../data/status.json', import.meta.url);
@@ -40,6 +41,13 @@ for (const { source, scrape } of SOURCES) {
   }
 }
 
+const output = { generatedAt: now, sources, trails };
+const problems = validateStatusFile(output);
+if (problems.length > 0) {
+  console.error(`Refusing to write invalid data:\n${problems.join('\n')}`);
+  process.exit(1);
+}
+
 await mkdir(new URL('../data/', import.meta.url), { recursive: true });
-await writeFile(OUTPUT, JSON.stringify({ generatedAt: now, sources, trails }, null, 2) + '\n');
+await writeFile(OUTPUT, JSON.stringify(output, null, 2) + '\n');
 console.log(`Wrote ${trails.length} trails from ${SOURCES.length} source(s).`);
