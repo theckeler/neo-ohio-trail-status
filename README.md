@@ -7,7 +7,7 @@ checking a different website for every park.
 
 ## How it works
 
-1. A scraper per source reads that source's public status page.
+1. A scraper per source reads that source's public status page or status account.
 2. Every scraper returns the same shape (`id`, `system`, `name`, `access`,
    `notes`, `sourceUpdatedAt`, `sourceUrl`). `access` is always `open`, `closed`
    or `unknown`. Unrecognised wording becomes `unknown`, never a guess.
@@ -26,8 +26,8 @@ page before you ride.
 | Source | Status |
 | --- | --- |
 | Cleveland Metroparks | Parser tested against a real page snapshot. |
-| CAMBA / Trailforks | Not started |
-| Summit Metro Parks | Not started |
+| Summit Metro Parks (Hampton Hills) | Latest post from the park's Bluesky account. |
+| CAMBA / Trailforks | No usable source found yet. |
 | Cuyahoga Valley NP (East Rim) | Not started |
 
 ## Develop
