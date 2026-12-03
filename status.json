@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-02T21:42:07.550Z",
+  "generatedAt": "2026-12-03T21:36:18.318Z",
   "sources": {
     "cleveland-metroparks": {
       "label": "Cleveland Metroparks",
       "url": "https://www.clevelandmetroparks.com/parks/visit/activities/mountain-biking/trail-status",
       "ok": true,
-      "checkedAt": "2026-12-02T21:42:07.550Z",
-      "lastSuccessAt": "2026-12-02T21:42:07.550Z",
+      "checkedAt": "2026-12-03T21:36:18.318Z",
+      "lastSuccessAt": "2026-12-03T21:36:18.318Z",
       "failures": 0,
       "error": null
     },
@@ -14,8 +14,8 @@
       "label": "Summit Metro Parks",
       "url": "https://bsky.app/profile/smpmountainbike.bsky.social",
       "ok": true,
-      "checkedAt": "2026-12-02T21:42:07.550Z",
-      "lastSuccessAt": "2026-12-02T21:42:07.550Z",
+      "checkedAt": "2026-12-03T21:36:18.318Z",
+      "lastSuccessAt": "2026-12-03T21:36:18.318Z",
       "failures": 0,
       "error": null
     }
@@ -26,8 +26,8 @@
       "system": "cleveland-metroparks",
       "name": "Bedford - Single Track",
       "access": "open",
-      "notes": "Trails are in great shape.",
-      "sourceUpdatedAt": "2026-12-02T12:51:00.000Z",
+      "notes": "",
+      "sourceUpdatedAt": "2026-12-03T16:22:00.000Z",
       "sourceUrl": "https://www.clevelandmetroparks.com/parks/visit/activities/mountain-biking/trail-status"
     },
     {
@@ -35,8 +35,8 @@
       "system": "cleveland-metroparks",
       "name": "Ohio & Erie Canal - Flow Trail",
       "access": "open",
-      "notes": "There are some soft spots and a couple of puddles. Stay on the trail please. Sun is out and conditions are likely to improve throughout the day.",
-      "sourceUpdatedAt": "2026-12-01T14:39:00.000Z",
+      "notes": "",
+      "sourceUpdatedAt": "2026-12-03T12:39:00.000Z",
       "sourceUrl": "https://www.clevelandmetroparks.com/parks/visit/activities/mountain-biking/trail-status"
     },
     {
@@ -62,8 +62,8 @@
       "system": "cleveland-metroparks",
       "name": "Royalview - Red Loop",
       "access": "open",
-      "notes": "Solid with just a few puddles. Watch out for slick spots.",
-      "sourceUpdatedAt": "2026-12-02T12:58:00.000Z",
+      "notes": "",
+      "sourceUpdatedAt": "2026-12-03T16:10:00.000Z",
       "sourceUrl": "https://www.clevelandmetroparks.com/parks/visit/activities/mountain-biking/trail-status"
     },
     {
@@ -71,8 +71,8 @@
       "system": "cleveland-metroparks",
       "name": "Royalview - Yellow Loop",
       "access": "open",
-      "notes": "Pretty good except for a few puddles near the bottom.",
-      "sourceUpdatedAt": "2026-12-02T12:59:00.000Z",
+      "notes": "",
+      "sourceUpdatedAt": "2026-12-03T16:10:00.000Z",
       "sourceUrl": "https://www.clevelandmetroparks.com/parks/visit/activities/mountain-biking/trail-status"
     },
     {
@@ -81,7 +81,7 @@
       "name": "West Creek - Mountain Bike Trails",
       "access": "open",
       "notes": "",
-      "sourceUpdatedAt": "2026-12-02T15:19:00.000Z",
+      "sourceUpdatedAt": "2026-12-03T14:19:00.000Z",
       "sourceUrl": "https://www.clevelandmetroparks.com/parks/visit/activities/mountain-biking/trail-status"
     },
     {
