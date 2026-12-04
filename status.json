@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-04T11:05:49.759Z",
+  "generatedAt": "2026-12-04T20:57:54.974Z",
   "sources": {
     "cleveland-metroparks": {
       "label": "Cleveland Metroparks",
       "url": "https://www.clevelandmetroparks.com/parks/visit/activities/mountain-biking/trail-status",
       "ok": true,
-      "checkedAt": "2026-12-04T11:05:49.759Z",
-      "lastSuccessAt": "2026-12-04T11:05:49.759Z",
+      "checkedAt": "2026-12-04T20:57:54.974Z",
+      "lastSuccessAt": "2026-12-04T20:57:54.974Z",
       "failures": 0,
       "error": null
     },
@@ -14,8 +14,8 @@
       "label": "Summit Metro Parks",
       "url": "https://bsky.app/profile/smpmountainbike.bsky.social",
       "ok": true,
-      "checkedAt": "2026-12-04T11:05:49.759Z",
-      "lastSuccessAt": "2026-12-04T11:05:49.759Z",
+      "checkedAt": "2026-12-04T20:57:54.974Z",
+      "lastSuccessAt": "2026-12-04T20:57:54.974Z",
       "failures": 0,
       "error": null
     }
@@ -27,7 +27,7 @@
       "name": "Bedford - Single Track",
       "access": "open",
       "notes": "",
-      "sourceUpdatedAt": "2026-12-03T16:22:00.000Z",
+      "sourceUpdatedAt": "2026-12-04T12:32:00.000Z",
       "sourceUrl": "https://www.clevelandmetroparks.com/parks/visit/activities/mountain-biking/trail-status"
     },
     {
@@ -35,8 +35,8 @@
       "system": "cleveland-metroparks",
       "name": "Ohio & Erie Canal - Flow Trail",
       "access": "open",
-      "notes": "",
-      "sourceUpdatedAt": "2026-12-03T12:39:00.000Z",
+      "notes": "Flow remains open. Please ride through the minor puddles thank you",
+      "sourceUpdatedAt": "2026-12-04T12:17:00.000Z",
       "sourceUrl": "https://www.clevelandmetroparks.com/parks/visit/activities/mountain-biking/trail-status"
     },
     {
@@ -44,8 +44,8 @@
       "system": "cleveland-metroparks",
       "name": "Ohio & Erie Canal - Primitive Loop & Canal Trail",
       "access": "open",
-      "notes": "Some stretches w leaf cover. Small number of puddles. Overall good condition and looks to be a nice sunny day for a ride.",
-      "sourceUpdatedAt": "2026-12-01T14:41:00.000Z",
+      "notes": "",
+      "sourceUpdatedAt": "2026-12-04T12:16:00.000Z",
       "sourceUrl": "https://www.clevelandmetroparks.com/parks/visit/activities/mountain-biking/trail-status"
     },
     {
@@ -53,8 +53,8 @@
       "system": "cleveland-metroparks",
       "name": "Ohio & Erie Canal - Pump Track",
       "access": "open",
-      "notes": "Sun is shining on the pump track. Enjoy your rides today.",
-      "sourceUpdatedAt": "2026-12-01T14:37:00.000Z",
+      "notes": "",
+      "sourceUpdatedAt": "2026-12-04T12:17:00.000Z",
       "sourceUrl": "https://www.clevelandmetroparks.com/parks/visit/activities/mountain-biking/trail-status"
     },
     {
@@ -81,7 +81,7 @@
       "name": "West Creek - Mountain Bike Trails",
       "access": "open",
       "notes": "",
-      "sourceUpdatedAt": "2026-12-03T14:19:00.000Z",
+      "sourceUpdatedAt": "2026-12-04T13:05:00.000Z",
       "sourceUrl": "https://www.clevelandmetroparks.com/parks/visit/activities/mountain-biking/trail-status"
     },
     {
