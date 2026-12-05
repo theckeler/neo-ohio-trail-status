@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-05T13:27:47.062Z",
+  "generatedAt": "2026-12-05T21:56:44.788Z",
   "sources": {
     "cleveland-metroparks": {
       "label": "Cleveland Metroparks",
       "url": "https://www.clevelandmetroparks.com/parks/visit/activities/mountain-biking/trail-status",
       "ok": true,
-      "checkedAt": "2026-12-05T13:27:47.062Z",
-      "lastSuccessAt": "2026-12-05T13:27:47.062Z",
+      "checkedAt": "2026-12-05T21:56:44.788Z",
+      "lastSuccessAt": "2026-12-05T21:56:44.788Z",
       "failures": 0,
       "error": null
     },
@@ -14,8 +14,8 @@
       "label": "Summit Metro Parks",
       "url": "https://bsky.app/profile/smpmountainbike.bsky.social",
       "ok": true,
-      "checkedAt": "2026-12-05T13:27:47.062Z",
-      "lastSuccessAt": "2026-12-05T13:27:47.062Z",
+      "checkedAt": "2026-12-05T21:56:44.788Z",
+      "lastSuccessAt": "2026-12-05T21:56:44.788Z",
       "failures": 0,
       "error": null
     }
@@ -35,8 +35,8 @@
       "system": "cleveland-metroparks",
       "name": "Ohio & Erie Canal - Flow Trail",
       "access": "open",
-      "notes": "Flow remains open. Please ride through the minor puddles thank you",
-      "sourceUpdatedAt": "2026-12-04T12:17:00.000Z",
+      "notes": "",
+      "sourceUpdatedAt": "2026-12-05T16:12:00.000Z",
       "sourceUrl": "https://www.clevelandmetroparks.com/parks/visit/activities/mountain-biking/trail-status"
     },
     {
@@ -44,8 +44,8 @@
       "system": "cleveland-metroparks",
       "name": "Ohio & Erie Canal - Primitive Loop & Canal Trail",
       "access": "open",
-      "notes": "",
-      "sourceUpdatedAt": "2026-12-04T12:16:00.000Z",
+      "notes": "Some muddy spots so make sure to ride through them.",
+      "sourceUpdatedAt": "2026-12-05T16:12:00.000Z",
       "sourceUrl": "https://www.clevelandmetroparks.com/parks/visit/activities/mountain-biking/trail-status"
     },
     {
@@ -54,7 +54,7 @@
       "name": "Ohio & Erie Canal - Pump Track",
       "access": "open",
       "notes": "",
-      "sourceUpdatedAt": "2026-12-04T12:17:00.000Z",
+      "sourceUpdatedAt": "2026-12-05T16:12:00.000Z",
       "sourceUrl": "https://www.clevelandmetroparks.com/parks/visit/activities/mountain-biking/trail-status"
     },
     {
@@ -62,17 +62,17 @@
       "system": "cleveland-metroparks",
       "name": "Royalview - Red Loop",
       "access": "open",
-      "notes": "",
-      "sourceUpdatedAt": "2026-12-03T16:10:00.000Z",
+      "notes": "Red is open! Some wet spots but overall solid. Take care on the wet rocks, roots, bridges and leaves.",
+      "sourceUpdatedAt": "2026-12-05T13:58:00.000Z",
       "sourceUrl": "https://www.clevelandmetroparks.com/parks/visit/activities/mountain-biking/trail-status"
     },
     {
       "id": "cleveland-metroparks/royalview-yellow-loop",
       "system": "cleveland-metroparks",
       "name": "Royalview - Yellow Loop",
-      "access": "open",
-      "notes": "",
-      "sourceUpdatedAt": "2026-12-03T16:10:00.000Z",
+      "access": "closed",
+      "notes": "Yellow is a hot mess. Do not.",
+      "sourceUpdatedAt": "2026-12-05T13:59:00.000Z",
       "sourceUrl": "https://www.clevelandmetroparks.com/parks/visit/activities/mountain-biking/trail-status"
     },
     {
@@ -80,8 +80,8 @@
       "system": "cleveland-metroparks",
       "name": "West Creek - Mountain Bike Trails",
       "access": "open",
-      "notes": "",
-      "sourceUpdatedAt": "2026-12-04T13:05:00.000Z",
+      "notes": "West Creek is open. There is a slight chance of rain this afternoon. If it gets heavy, please don’t go onto the trail.",
+      "sourceUpdatedAt": "2026-12-05T13:54:00.000Z",
       "sourceUrl": "https://www.clevelandmetroparks.com/parks/visit/activities/mountain-biking/trail-status"
     },
     {
