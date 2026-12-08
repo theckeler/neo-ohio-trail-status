@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-08T05:08:19.592Z",
+  "generatedAt": "2026-12-08T18:43:32.523Z",
   "sources": {
     "cleveland-metroparks": {
       "label": "Cleveland Metroparks",
       "url": "https://www.clevelandmetroparks.com/parks/visit/activities/mountain-biking/trail-status",
       "ok": true,
-      "checkedAt": "2026-12-08T05:08:19.592Z",
-      "lastSuccessAt": "2026-12-08T05:08:19.592Z",
+      "checkedAt": "2026-12-08T18:43:32.523Z",
+      "lastSuccessAt": "2026-12-08T18:43:32.523Z",
       "failures": 0,
       "error": null
     },
@@ -14,8 +14,8 @@
       "label": "Summit Metro Parks",
       "url": "https://bsky.app/profile/smpmountainbike.bsky.social",
       "ok": true,
-      "checkedAt": "2026-12-08T05:08:19.592Z",
-      "lastSuccessAt": "2026-12-08T05:08:19.592Z",
+      "checkedAt": "2026-12-08T18:43:32.523Z",
+      "lastSuccessAt": "2026-12-08T18:43:32.523Z",
       "failures": 0,
       "error": null
     }
@@ -25,9 +25,9 @@
       "id": "cleveland-metroparks/bedford-single-track",
       "system": "cleveland-metroparks",
       "name": "Bedford - Single Track",
-      "access": "closed",
-      "notes": "Too soft and wet today. Stay safe",
-      "sourceUpdatedAt": "2026-12-07T16:22:00.000Z",
+      "access": "open",
+      "notes": "Trails are open. Tread will be slick once frost burns off, but still solid and ready to ride.",
+      "sourceUpdatedAt": "2026-12-08T13:21:00.000Z",
       "sourceUrl": "https://www.clevelandmetroparks.com/parks/visit/activities/mountain-biking/trail-status"
     },
     {
@@ -35,8 +35,8 @@
       "system": "cleveland-metroparks",
       "name": "Ohio & Erie Canal - Flow Trail",
       "access": "closed",
-      "notes": "Trails closed due to they are wet and muddy. Additional rain & snow in the forecast.",
-      "sourceUpdatedAt": "2026-12-07T16:53:00.000Z",
+      "notes": "Still too wet for riding.",
+      "sourceUpdatedAt": "2026-12-08T15:29:00.000Z",
       "sourceUrl": "https://www.clevelandmetroparks.com/parks/visit/activities/mountain-biking/trail-status"
     },
     {
@@ -44,8 +44,8 @@
       "system": "cleveland-metroparks",
       "name": "Ohio & Erie Canal - Primitive Loop & Canal Trail",
       "access": "open",
-      "notes": "Trails wet and muddy but remain open. Please ride through Not around puddles.",
-      "sourceUpdatedAt": "2026-12-07T16:51:00.000Z",
+      "notes": "Trail is clear and open. Sunny day and not “too” cold.",
+      "sourceUpdatedAt": "2026-12-08T15:28:00.000Z",
       "sourceUrl": "https://www.clevelandmetroparks.com/parks/visit/activities/mountain-biking/trail-status"
     },
     {
@@ -53,8 +53,8 @@
       "system": "cleveland-metroparks",
       "name": "Ohio & Erie Canal - Pump Track",
       "access": "open",
-      "notes": "",
-      "sourceUpdatedAt": "2026-12-07T16:52:00.000Z",
+      "notes": "Sunshine today. It’s warm enough for riding the pimp track!",
+      "sourceUpdatedAt": "2026-12-08T15:27:00.000Z",
       "sourceUrl": "https://www.clevelandmetroparks.com/parks/visit/activities/mountain-biking/trail-status"
     },
     {
@@ -62,8 +62,8 @@
       "system": "cleveland-metroparks",
       "name": "Royalview - Red Loop",
       "access": "closed",
-      "notes": "Last night’s rain made for some wet and soggy trails",
-      "sourceUpdatedAt": "2026-12-07T15:17:00.000Z",
+      "notes": "Very wet - needs more time to dry.",
+      "sourceUpdatedAt": "2026-12-08T13:38:00.000Z",
       "sourceUrl": "https://www.clevelandmetroparks.com/parks/visit/activities/mountain-biking/trail-status"
     },
     {
@@ -71,8 +71,8 @@
       "system": "cleveland-metroparks",
       "name": "Royalview - Yellow Loop",
       "access": "closed",
-      "notes": "",
-      "sourceUpdatedAt": "2026-12-07T15:17:00.000Z",
+      "notes": "Very wet - needs more time to dry.",
+      "sourceUpdatedAt": "2026-12-08T13:39:00.000Z",
       "sourceUrl": "https://www.clevelandmetroparks.com/parks/visit/activities/mountain-biking/trail-status"
     },
     {
@@ -80,8 +80,8 @@
       "system": "cleveland-metroparks",
       "name": "West Creek - Mountain Bike Trails",
       "access": "closed",
-      "notes": "Closed due to wet conditions",
-      "sourceUpdatedAt": "2026-12-07T13:41:00.000Z",
+      "notes": "Trails are still to wet to open. Need another day to dry out.",
+      "sourceUpdatedAt": "2026-12-08T16:50:00.000Z",
       "sourceUrl": "https://www.clevelandmetroparks.com/parks/visit/activities/mountain-biking/trail-status"
     },
     {
