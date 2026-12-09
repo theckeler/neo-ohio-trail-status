@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-08T18:43:32.523Z",
+  "generatedAt": "2026-12-09T04:52:21.470Z",
   "sources": {
     "cleveland-metroparks": {
       "label": "Cleveland Metroparks",
       "url": "https://www.clevelandmetroparks.com/parks/visit/activities/mountain-biking/trail-status",
       "ok": true,
-      "checkedAt": "2026-12-08T18:43:32.523Z",
-      "lastSuccessAt": "2026-12-08T18:43:32.523Z",
+      "checkedAt": "2026-12-09T04:52:21.470Z",
+      "lastSuccessAt": "2026-12-09T04:52:21.470Z",
       "failures": 0,
       "error": null
     },
@@ -14,8 +14,8 @@
       "label": "Summit Metro Parks",
       "url": "https://bsky.app/profile/smpmountainbike.bsky.social",
       "ok": true,
-      "checkedAt": "2026-12-08T18:43:32.523Z",
-      "lastSuccessAt": "2026-12-08T18:43:32.523Z",
+      "checkedAt": "2026-12-09T04:52:21.470Z",
+      "lastSuccessAt": "2026-12-09T04:52:21.470Z",
       "failures": 0,
       "error": null
     }
