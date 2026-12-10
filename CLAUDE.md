@@ -5,6 +5,19 @@ Instructions and context for Claude (and humans) picking this project up in a ne
 ## What this is
 One place to see mountain bike trail conditions across Northeast Ohio. There are no public APIs for most sources, so scrapers read each park's public status page and publish one normalized `status.json`. Public repo, MIT, open to contributors. Owner: Todd (theckeler).
 
+## Paused since 2026-12-10
+Todd shut the project down for now. The Scrape and Publish page workflows are disabled and GitHub Pages is unpublished, so the site returns 404. Code and the `data` branch are still public. Do not turn anything back on unless Todd asks. The two week phase 1 clock is not running.
+
+To turn it back on, first fix the schedule problem (known gap 1), then run:
+
+```bash
+gh api -X POST repos/theckeler/neo-ohio-trail-status/pages -f build_type=workflow
+gh workflow enable pages.yml
+gh workflow enable scrape.yml
+gh workflow run scrape.yml
+gh workflow run pages.yml
+```
+
 ## Phases
 - **Phase 1 (now): scraping.** Get this solid first.
 - **Phase 2 (later): rider reports.** Signed-in riders submit fixed choices only, with a server-set timestamp. Schema sketch is in `README.md`. Do not start it until Todd says phase 1 is solid.
@@ -37,7 +50,7 @@ One place to see mountain bike trail conditions across Northeast Ohio. There are
 - `.github/workflows/` `test.yml` on PRs, `scrape.yml` on the 2-hour schedule, `pages.yml` publishes `web/` to GitHub Pages when it changes on `main`.
 
 ## Known gaps, in priority order
-1. No scheduled (not manual) Scrape run has been confirmed yet.
+1. Scheduled runs work but are far too rare. From 2026-12-01 to 12-10 GitHub started 19 of about 112 (all succeeded), 16 of 18 gaps were over 6 hours (median 12.1, longest 23.9), so the page was past its stale limit about half the time. No fix chosen yet. Options: an outside scheduler calling `workflow_dispatch` (needs a token held outside the repo), a more frequent cron that skips fresh data (no token, may not help), or a longer stale limit.
 2. Install and offline use are not tested on a real iPhone or Android phone.
 3. Next scraper: Cuyahoga Valley NP East Rim. CAMBA has no usable source yet: camba.us only links out, Trailforks allows data only through its approved API. Todd is looking into it (possibly X). Trailforks API needs approval and is unlikely for a personal project.
 4. Cleveland Metroparks terms of use not checked (`robots.txt` disallows only `/admin`).
